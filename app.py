@@ -30,39 +30,78 @@ medians = art["training_medians"]
 
 st.markdown("""
 <style>
-.main {background:#f7f9fc;}
-.block-container {padding-top:2rem; max-width:1400px;}
-.hero {padding:1.5rem 1.8rem; border-radius:18px; background:linear-gradient(120deg,#101d3a,#183f68); color:white;}
-.hero h1 {color:white; margin:0;}
-.hero p {color:#dbeafe; margin:.4rem 0 0 0;}
-div[data-testid="stMetric"] {background:white;padding:15px;border:1px solid #e5eaf2;border-radius:12px;}
+:root{--navy:#10243e;--blue:#2563eb;--ink:#172b4d;--muted:#64748b;--line:#e5edf6}
+.stApp{background:#f3f6fb;color:var(--ink)}
+[data-testid="stHeader"]{background:rgba(243,246,251,.92)}
+.block-container{padding:1.7rem 2.4rem 3rem;max-width:1480px}
+[data-testid="stSidebar"]{background:#10243e;border-right:1px solid #1e3a5f}
+[data-testid="stSidebar"] *{color:#eaf2ff!important}
+[data-testid="stSidebar"] [data-testid="stRadio"] label{padding:.55rem .7rem;border-radius:9px;margin:.12rem 0}
+[data-testid="stSidebar"] [data-testid="stRadio"] label:hover{background:#1d3b60}
+[data-testid="stSidebar"] hr{border-color:#294767}
+.hero{position:relative;overflow:hidden;padding:2rem 2.2rem;border-radius:22px;color:white;background:linear-gradient(115deg,#10243e 0%,#174574 65%,#1676a8 100%);box-shadow:0 14px 34px rgba(16,36,62,.16);margin-bottom:1rem}
+.hero:after{content:"✚";position:absolute;right:4%;top:-42px;font-size:190px;line-height:1;color:rgba(255,255,255,.055)}
+.hero h1{color:white!important;font-size:2.25rem;font-weight:800;margin:0}
+.hero p{color:#dbeafe!important;font-size:1rem;margin:.55rem 0 0}
+.eyebrow{color:#93c5fd;font-size:.76rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.page-intro{margin:.3rem 0 1.25rem;color:#64748b;font-size:.96rem}
+.section-title{color:#10243e;font-size:1.25rem;font-weight:800;margin:1.5rem 0 .75rem}
+.metric-card,.objective-card,.crisp-card{background:white;border:1px solid #e5edf6;border-radius:16px;box-shadow:0 5px 18px rgba(15,35,65,.045)}
+.metric-card{padding:1.1rem 1.2rem;min-height:116px}
+.metric-label{color:#64748b;font-size:.83rem;font-weight:650}
+.metric-value{color:#10243e;font-size:1.85rem;font-weight:800;margin-top:.35rem}
+.metric-note{color:#94a3b8;font-size:.76rem;margin-top:.15rem}
+.objective-card{padding:1.2rem;min-height:145px}
+.objective-icon{font-size:1.35rem}.objective-title{color:#10243e;font-weight:800;margin:.45rem 0}
+.objective-text{color:#64748b;font-size:.9rem;line-height:1.55}
+.crisp-card{padding:1.15rem 1.3rem}.crisp-flow{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+.crisp-step{background:#eff6ff;color:#174574;border:1px solid #dbeafe;border-radius:9px;padding:.55rem .7rem;font-size:.78rem;font-weight:750}
+.crisp-arrow{color:#94a3b8;font-weight:800}
+div[data-testid="stMetric"]{background:white;border:1px solid #e5edf6;border-radius:14px;padding:1rem 1.1rem;box-shadow:0 5px 18px rgba(15,35,65,.04)}
+div[data-testid="stMetric"] label{color:#64748b!important}div[data-testid="stMetric"] [data-testid="stMetricValue"]{color:#10243e!important}
+.stButton button,.stFormSubmitButton button{border-radius:10px;font-weight:750;min-height:2.7rem}
+.stButton button[kind="primary"],.stFormSubmitButton button[kind="primary"]{background:#2563eb;border-color:#2563eb}
+div[data-testid="stAlert"]{border-radius:12px}div[data-testid="stDataFrame"]{border:1px solid #e5edf6;border-radius:12px;overflow:hidden}
+h2,h3{color:#10243e!important}[data-testid="stCaptionContainer"]{color:#718096}hr{border-color:#e5edf6}
+@media(max-width:800px){.block-container{padding:1rem 1rem 2rem}.hero{padding:1.5rem}.hero h1{font-size:1.7rem}}
 </style>
 """, unsafe_allow_html=True)
 
-st.markdown('<div class="hero"><h1>🧬 Breast Cancer AI</h1><p>Machine Learning avancé · Classification · Segmentation · Régression · Explainable AI</p></div>', unsafe_allow_html=True)
-st.caption("Prototype académique basé sur Breast Cancer Wisconsin (Diagnostic) — scikit-learn")
+st.markdown("""
+<div class="hero"><div class="eyebrow">Plateforme de démonstration · Machine Learning avancé</div>
+<h1>🧬 Breast Cancer AI</h1><p>Classification prédictive · Segmentation K-means · Régression · Explainable AI</p></div>
+""", unsafe_allow_html=True)
+st.markdown('<div class="page-intro">Projet académique fondé sur le jeu de données Breast Cancer Wisconsin (Diagnostic).</div>', unsafe_allow_html=True)
 
 with st.sidebar:
-    st.title("Navigation")
+    st.markdown("## 🧬 Breast Cancer AI")
+    st.caption("Espace de démonstration")
+    st.divider()
+    st.markdown("### Navigation")
     page = st.radio("Choisir un module", ["Vue d'ensemble", "Classification", "Segmentation K-means", "Régression", "Explainable AI"])
     st.divider()
     st.info("Données de démonstration uniquement. Cette application ne constitue pas un outil de diagnostic médical.")
 
 if page == "Vue d'ensemble":
-    st.subheader("Tableau de bord du projet")
-    c1,c2,c3,c4 = st.columns(4)
-    c1.metric("Observations", "569")
-    c2.metric("Variables initiales", "30")
-    c3.metric("ROC-AUC test (notebook pipeline)", f"{art['test_auc']:.3f}")
-    c4.metric("Clusters retenus", str(art["kmeans_k"]))
-    st.markdown("### Les trois objectifs Data Science")
+    st.markdown('<div class="section-title">Vue générale du projet</div>', unsafe_allow_html=True)
+    metrics = [("Observations", "569", "Échantillons analysés"), ("Variables", "30", "Caractéristiques initiales"), ("ROC-AUC", f"{art['test_auc']:.3f}", "Performance du pipeline de test"), ("Clusters", str(art["kmeans_k"]), "Groupes K-means retenus")]
+    cols = st.columns(4)
+    for col, (label, value, note) in zip(cols, metrics):
+        with col:
+            st.markdown(f'<div class="metric-card"><div class="metric-label">{label}</div><div class="metric-value">{value}</div><div class="metric-note">{note}</div></div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-title">Les trois objectifs Data Science</div>', unsafe_allow_html=True)
     a,b,c = st.columns(3)
-    a.info("**Classification**\n\nPrédire la classe bénigne ou maligne à partir de 30 mesures.")
-    b.info("**Segmentation**\n\nRegrouper les observations par similarité avec K-means.")
-    c.info("**Régression**\n\nEstimer `worst concavity` à partir des 10 variables moyennes.")
-    st.markdown("### Parcours CRISP-DM")
-    st.write("Business Understanding → Data Understanding → Data Preparation → Modeling → Evaluation → Deployment → XAI")
+    with a:
+        st.markdown('<div class="objective-card"><div class="objective-icon">🎯</div><div class="objective-title">Classification supervisée</div><div class="objective-text">Prédire si une observation appartient à la classe bénigne ou maligne à partir de ses caractéristiques cellulaires.</div></div>', unsafe_allow_html=True)
+    with b:
+        st.markdown('<div class="objective-card"><div class="objective-icon">🧩</div><div class="objective-title">Segmentation K-means</div><div class="objective-text">Identifier des groupes d’observations similaires sans utiliser le diagnostic pour construire les clusters.</div></div>', unsafe_allow_html=True)
+    with c:
+        st.markdown('<div class="objective-card"><div class="objective-icon">📈</div><div class="objective-title">Régression</div><div class="objective-text">Estimer la variable <b>worst concavity</b> à partir des dix variables moyennes.</div></div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-title">Méthodologie CRISP-DM</div>', unsafe_allow_html=True)
+    st.markdown("<div class='crisp-card'><div class='crisp-flow'><span class='crisp-step'>01 · Business Understanding</span><span class='crisp-arrow'>›</span><span class='crisp-step'>02 · Data Understanding</span><span class='crisp-arrow'>›</span><span class='crisp-step'>03 · Data Preparation</span><span class='crisp-arrow'>›</span><span class='crisp-step'>04 · Modeling</span><span class='crisp-arrow'>›</span><span class='crisp-step'>05 · Evaluation</span><span class='crisp-arrow'>›</span><span class='crisp-step'>06 · Deployment</span><span class='crisp-arrow'>›</span><span class='crisp-step'>07 · XAI</span></div></div>", unsafe_allow_html=True)
+    st.write("")
     st.success("Les modèles sont chargés et prêts à effectuer des prédictions.")
+    st.caption("Important : cette application est un prototype académique. Elle ne constitue pas un outil de diagnostic médical.")
 
 elif page == "Classification":
     st.subheader("Classification d'une observation")
