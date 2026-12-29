@@ -2,4 +2,7 @@
 __pycache__/
 *.pyc
 .streamlit/secrets.toml
+<<<<<<< HEAD
 models/
+=======
+>>>>>>> d0248ae77d21d39144c675e327762e5642e2e057

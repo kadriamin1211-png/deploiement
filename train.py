@@ -2,7 +2,10 @@ import os, json, warnings
 import numpy as np
 import pandas as pd
 import joblib
+<<<<<<< HEAD
 import sklearn
+=======
+>>>>>>> d0248ae77d21d39144c675e327762e5642e2e057
 from sklearn.datasets import load_breast_cancer
 from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.model_selection import train_test_split, GridSearchCV, StratifiedKFold, cross_val_predict, KFold
@@ -14,12 +17,40 @@ from sklearn.metrics import silhouette_score, roc_auc_score
 from sklearn.inspection import permutation_importance
 
 warnings.filterwarnings("ignore")
+<<<<<<< HEAD
 from features import CorrelationSelector, add_features
 
+=======
+>>>>>>> d0248ae77d21d39144c675e327762e5642e2e057
 RANDOM_STATE = 42
 OUT = os.path.join(os.path.dirname(__file__), "models")
 os.makedirs(OUT, exist_ok=True)
 
+<<<<<<< HEAD
+=======
+class CorrelationSelector(BaseEstimator, TransformerMixin):
+    def __init__(self, threshold=0.95):
+        self.threshold = threshold
+    def fit(self, X, y=None):
+        frame = pd.DataFrame(X).copy()
+        corr = frame.corr().abs()
+        upper = corr.where(np.triu(np.ones(corr.shape), k=1).astype(bool))
+        self.to_drop_ = [c for c in upper.columns if (upper[c] > self.threshold).any()]
+        self.keep_columns_ = [c for c in frame.columns if c not in self.to_drop_]
+        return self
+    def transform(self, X):
+        return pd.DataFrame(X).copy()[self.keep_columns_]
+
+def add_features(frame):
+    x = frame.copy()
+    x["mean circularity"] = 4*np.pi*x["mean area"] / x["mean perimeter"]**2
+    x["worst circularity"] = 4*np.pi*x["worst area"] / x["worst perimeter"]**2
+    x["worst/mean radius"] = x["worst radius"] / x["mean radius"]
+    x["radius variability"] = x["radius error"] / x["mean radius"]
+    x["concavity x points"] = x["mean concavity"] * x["mean concave points"]
+    return x.replace([np.inf, -np.inf], np.nan).fillna(0)
+
+>>>>>>> d0248ae77d21d39144c675e327762e5642e2e057
 def main(force=False):
     model_path = os.path.join(OUT, "artifacts.joblib")
     if os.path.exists(model_path) and not force:
@@ -98,7 +129,10 @@ def main(force=False):
         "regressor": regressor,
         "mean_cols": mean_cols,
         "feature_names": list(X.columns),
+<<<<<<< HEAD
         "sklearn_version": sklearn.__version__,
+=======
+>>>>>>> d0248ae77d21d39144c675e327762e5642e2e057
         "train_reference": Xtr.sample(min(80, len(Xtr)), random_state=42),
         "training_medians": X.median(),
         "test_auc": float(roc_auc_score(y_test, classifier.predict_proba(Xte)[:,1]))

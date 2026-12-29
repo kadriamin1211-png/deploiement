@@ -1,7 +1,11 @@
 # Breast Cancer AI — Déploiement Streamlit
 
 ## Lancer localement
+<<<<<<< HEAD
 1. Installer Python 3.12.
+=======
+1. Installer Python 3.10 ou 3.11.
+>>>>>>> d0248ae77d21d39144c675e327762e5642e2e057
 2. Ouvrir un terminal dans ce dossier.
 3. Créer un environnement virtuel (recommandé) :
    - Windows : `py -m venv .venv` puis `.venv\\Scripts\\activate`
@@ -15,13 +19,20 @@ Au premier lancement, les modèles sont entraînés automatiquement et sauvegard
 1. Décompresser ce dossier et pousser son contenu dans un dépôt GitHub.
 2. Ouvrir https://share.streamlit.io/ et se connecter avec GitHub.
 3. Choisir le dépôt, la branche et `app.py` comme fichier principal.
+<<<<<<< HEAD
 4. Dans les réglages avancés, choisir Python 3.12, puis déployer. Le premier lancement entraîne les modèles; attendre la fin de cette étape.
+=======
+4. Déployer. Le premier lancement entraîne les modèles; attendre la fin de cette étape.
+>>>>>>> d0248ae77d21d39144c675e327762e5642e2e057
 
 ## Contenu
 - `app.py` : interface web Streamlit.
 - `train.py` : entraînement et sauvegarde des modèles.
+<<<<<<< HEAD
 - `features.py` : transformations partagées.
 - `.streamlit/config.toml` : thème clair.
+=======
+>>>>>>> d0248ae77d21d39144c675e327762e5642e2e057
 - `requirements.txt` : dépendances.
 - `models/` : répertoire de sauvegarde automatique des artefacts.
 
